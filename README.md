@@ -8,15 +8,22 @@ Entry for the [make.fun `news-image-20261125` bounty](https://make.fun/bounty/ne
 
 ## Editorial Coverage (00:00–23:59 UTC, Wednesday 25 November 2026)
 
-- **36 verified stories** across **10 explicit regions** (North America, Europe, Middle East, Africa, Latin America, East Asia, South Asia, SE Asia, Oceania, World & Space) and **14 fields**.
-- **6 illustrated broadsheet lead & feature panels**:
+- **35 verified stories** across **10 explicit regions** (North America, Europe, Middle East, Africa, Latin America, East Asia, South Asia, SE Asia, Oceania, World & Space) and **14 fields**.
+- **13 illustrated editorial cards (~68% of canvas: 3 hero leads + 2×5 secondary visual panels)**:
   1. USTR Section 301 tariffs (`15%–35%`) proposed on 14 trading partners
   2. Asian semiconductor rout: Seoul KOSPI closes `-6.16%` (SK Hynix `-11.1%`, Samsung `-9.9%`)
   3. China's `Shenzhou-24` launches (`00:18 UTC`) and docks at Tiangong (`03:56 UTC`) carrying Pakistan's first astronaut, Muhammad Zeeshan Ali
   4. Cairo Ring Road fuel tanker explosion in Al-Warraq, Giza kills `31+` and injures `21+` (`16:08 UTC`)
   5. Australia and Solomon Islands sign `A$740m` 10-year security pact barring foreign military bases
   6. EU (`€471.9m`) and UK CMA (`£85m`) levy `€570m+` antitrust fines on fragrance cartel
-- **Natural-Earth vector world map** with 14 color-coded pins, **balanced 24-hour UTC timeline**, **top-band Key Numbers**, and **strict `DATE CHECK` exclusion bar** filtering out H−7, H−2, H−1, and H+1 events.
+  7. UK energy regulator Ofgem lifts Jan–Mar 2027 energy price cap `+26%` to `£2,166`
+  8. Indonesia flash flood inundates Bogor illegal gold mine (`9` dead, `17+` trapped)
+  9. Bangladesh raises entry garment minimum wage `36%` to `Tk 17,000`; unions protest
+  10. Overnight Russian strikes cut power across `5` Ukrainian regions
+  11. Saudi-led coalition intercepts `4` Houthi drones over Ras Tanura oil hub
+  12. Jerusalem District Court urges dropping Netanyahu `Case 4000` bribery charge
+  13. South Africa's Western Cape High Court voids 2022 Ramaphosa Phala Phala panel report
+- **Compact bottom band**: 13-pin Tom Patterson Natural Earth mini-map matching Cards 1–13 + 2-column roundup of **22 concise single-story dispatches** + neutral single-day UTC scope footer.
 
 ## Running Locally
 
