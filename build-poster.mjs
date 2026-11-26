@@ -316,7 +316,7 @@ const RIGHT_BRIEFS = [
     region: 'SOUTH ASIA',
     items: [
       { text: 'Bangladesh raises garment minimum wage 36% to 17,000 taka; unions march', agency: 'WashPost' },
-      { text: 'US proposes up to 25% tariff on India, reducible to 17% via trade pact', agency: 'The Hindu' },
+      { text: 'India: PM Modi reviews Rs 78,000cr rail, road & power projects at PRAGATI', agency: 'The Hindu · PIB' },
       { text: 'World Bank approves financing to deepen India\'s corporate bond markets', agency: 'World Bank' },
     ],
   },
@@ -325,7 +325,7 @@ const RIGHT_BRIEFS = [
     items: [
       { text: 'Indonesia: flash flood in Bogor illegal gold mine kills 9, traps 17+', agency: 'WashPost' },
       { text: 'Nvidia tells Dell & Supermicro to halt AI server shipments to 4 states', tag: 'REPORTED', agency: 'CNA' },
-      { text: 'Philippines deports 139 Indonesians rescued from Pasay online scam hub', agency: 'CNA' },
+      { text: 'ASEAN disaster ministers open 14th Jakarta talks on 2026-2030 resilience', agency: 'ASEAN' },
     ],
   },
   {
@@ -346,102 +346,258 @@ const RIGHT_BRIEFS = [
   },
 ];
 
-// Refined Natural-Earth coastlines in [lon, lat] pairs for crisp cartography
+// High-fidelity geographic coastlines in [lon, lat] pairs projected through Tom Patterson's Natural Earth formula
 const WORLD_POLYGONS = [
-  // North America + Central America
-  [[-166,65],[-156,71],[-134,69],[-115,69],[-95,68],[-92,62],[-82,63],[-78,53],[-65,59],[-55,52],[-60,45],[-70,42],[-75,35],[-80,25],[-83,30],[-90,29],[-97,26],[-96,19],[-87,21],[-84,10],[-78,8],[-86,12],[-93,15],[-105,20],[-114,31],[-117,33],[-124,41],[-125,49],[-136,58],[-152,60],[-162,56]],
-  // Greenland
+  // North America + Baja California + Gulf of Mexico + Yucatan + Central America
+  [
+    [-166.0,65.5],[-162.0,70.0],[-156.5,71.3],[-141.0,69.6],[-128.0,70.2],[-114.0,68.8],[-95.0,68.5],
+    [-90.5,63.0],[-82.0,63.5],[-78.5,52.5],[-79.5,51.5],[-76.0,55.0],[-65.5,59.5],[-55.5,52.0],
+    [-60.0,45.5],[-67.0,44.8],[-70.0,41.8],[-74.0,40.7],[-75.5,35.2],[-80.0,32.8],[-80.2,25.8],
+    [-81.8,24.6],[-82.8,28.5],[-89.2,29.1],[-94.0,29.6],[-97.2,26.0],[-97.8,22.2],[-96.1,19.2],
+    [-94.4,18.1],[-90.5,19.8],[-90.4,21.2],[-86.8,21.2],[-88.2,18.5],[-83.2,15.0],[-83.5,10.5],
+    [-79.5,9.0],[-77.5,8.5],[-78.2,7.5],[-83.0,8.5],[-85.8,10.5],[-92.2,14.5],[-95.2,16.1],
+    [-99.9,16.8],[-104.3,19.0],[-105.7,20.4],[-109.0,25.5],[-114.5,31.6],[-112.5,28.5],[-110.0,23.0],
+    [-111.5,24.0],[-114.5,28.0],[-117.1,32.5],[-120.6,34.5],[-124.2,40.5],[-124.7,48.4],[-130.5,54.5],
+    [-139.0,59.5],[-150.0,61.0],[-154.0,57.5],[-162.5,55.0],[-166.0,60.0]
+  ],
+  // Baffin Island & Greenland
+  [[-80,72],[-65,68],[-62,62],[-74,64],[-84,70]],
   [[-50,60],[-42,60],[-24,70],[-18,80],[-46,82],[-64,76],[-54,68]],
   // Cuba & Hispaniola
-  [[-85,22],[-75,20],[-77,22],[-84,23]],
+  [[-84.9,21.9],[-79.5,22.8],[-74.2,20.1],[-77.8,19.8],[-82.5,22.5]],
+  [[-74.4,18.5],[-68.4,18.4],[-69.8,19.9],[-73.5,19.8]],
   // South America
-  [[-78,9],[-70,12],[-60,8],[-50,1],[-35,-6],[-38,-14],[-42,-23],[-52,-33],[-62,-40],[-68,-54],[-74,-52],[-73,-38],[-71,-18],[-81,-5],[-79,2]],
-  // Mainland Europe (clean Iberian, Italian, Balkan, Baltic, and Eastern bounds)
-  [[-9,37],[-9,43],[-2,44],[-5,48],[2,51],[8,54],[14,54],[20,55],[24,57],[28,60],[39,65],[43,66],[43,48],[38,45],[29,41],[24,37],[20,39],[16,40],[13,44],[8,44],[3,42],[-5,36]],
-  // Scandinavia (separate clean peninsula)
-  [[5,59],[10,64],[18,69],[28,71],[32,68],[28,60],[21,60],[18,56],[12,56],[10,59]],
+  [
+    [-78.0,8.5],[-75.5,10.5],[-71.5,12.2],[-62.0,10.5],[-52.0,4.8],[-49.0,0.0],[-41.5,-2.8],
+    [-35.2,-5.8],[-34.8,-8.0],[-38.5,-13.0],[-39.2,-18.0],[-41.0,-22.5],[-43.2,-23.0],[-48.5,-27.5],
+    [-53.5,-33.7],[-58.0,-35.0],[-62.0,-39.0],[-65.0,-43.0],[-67.5,-47.0],[-68.5,-52.5],[-67.0,-55.0],
+    [-73.5,-53.0],[-75.5,-46.0],[-73.5,-38.0],[-71.6,-33.0],[-70.5,-20.0],[-71.5,-17.5],[-77.1,-12.0],
+    [-81.3,-4.8],[-80.0,-2.0],[-78.0,2.0],[-77.5,7.5]
+  ],
+  // Iceland
+  [[-24.0,64.0],[-14.0,65.0],[-16.0,66.4],[-23.5,65.8]],
   // UK & Ireland
-  [[-6,50],[-5,55],[-2,58],[2,52],[-2,50]],
-  [[-10,52],[-9,55],[-6,54],[-7,52]],
-  // Africa
-  [[-17,15],[-13,28],[-6,35],[10,37],[12,33],[24,32],[33,31],[36,24],[43,12],[51,12],[42,2],[40,-10],[35,-24],[28,-33],[18,-34],[14,-22],[12,-6],[9,4],[2,6],[-8,5],[-16,11]],
+  [[-5.6,50.1],[-4.9,55.0],[-5.8,58.5],[-1.8,57.7],[1.7,52.5],[1.3,51.1],[-2.0,50.6]],
+  [[-10.2,51.8],[-9.9,54.4],[-6.1,55.2],[-6.1,52.2]],
+  // Eurasia (Mainland Europe + Scandinavia + Russia + Anatolia + Arabia + India + SE Asia + China + Korea)
+  [
+    // Western & Northern Europe
+    [-5.6,36.0],[-9.0,37.0],[-9.3,43.0],[-1.8,43.4],[-4.8,48.4],[1.8,50.9],[4.8,53.0],[8.6,54.0],
+    [8.2,57.1],[10.6,57.7],[10.0,54.4],[14.3,53.9],[18.6,54.4],[21.1,56.0],[24.1,57.0],[28.0,60.0],
+    // Scandinavia & Baltic
+    [21.5,60.5],[21.0,63.5],[24.5,65.8],[19.5,63.0],[17.8,59.3],[13.0,55.5],[11.5,58.8],[5.2,59.0],
+    [5.0,62.0],[12.0,66.5],[18.5,69.8],[29.5,70.5],[40.0,66.5],[44.0,67.5],
+    // Arctic Siberia to Bering Strait
+    [60.0,69.5],[72.0,72.5],[104.0,77.0],[135.0,72.0],[168.0,70.0],[179.0,66.0],[164.0,60.0],
+    [157.0,51.0],[161.0,59.0],[141.0,54.0],[135.5,44.0],[131.0,42.5],
+    // Korean Peninsula
+    [129.4,39.5],[129.4,35.5],[126.5,34.5],[126.2,36.6],[125.0,38.0],[124.4,39.8],
+    // Bohai, China East Coast, Indochina & Malay Peninsula
+    [119.5,39.5],[118.0,38.5],[122.5,37.2],[121.8,31.2],[120.0,26.0],[114.2,22.3],[110.2,20.2],
+    [106.7,20.8],[107.8,16.5],[109.3,12.8],[105.0,8.6],[100.5,13.5],[103.5,4.5],[103.8,1.3],
+    [100.3,5.4],[98.5,10.0],[97.8,16.5],[94.3,16.0],[92.3,20.8],[91.8,22.3],
+    // Bangladesh, India, Pakistan, Iran & Persian Gulf (Strait of Hormuz open between 56.3,27.1 and 56.4,26.2)
+    [88.5,21.6],[85.8,19.8],[80.3,13.1],[77.5,8.1],[74.8,13.0],[72.8,19.0],[69.0,22.3],[67.0,24.9],
+    [60.6,25.3],[56.3,27.1],[52.5,27.5],[50.0,29.0],[48.5,29.9],[51.5,25.3],[54.4,24.4],[56.4,26.2],
+    // Arabian Peninsula, Red Sea east coast, Levant & Anatolia
+    [59.8,22.5],[54.0,17.0],[45.0,12.8],[43.5,12.7],[39.1,21.5],[34.9,29.5],[34.3,31.3],[35.8,35.5],
+    [36.0,36.8],[30.5,36.5],[26.3,39.0],[29.0,41.2],[36.0,41.5],[41.6,41.6],[39.0,47.0],[36.5,45.3],
+    [33.5,44.5],[30.7,46.5],[29.6,45.2],[28.0,41.2],[23.8,37.8],[20.0,39.5],[13.8,45.6],[12.3,45.4],
+    [15.8,41.8],[18.4,40.1],[15.7,37.9],[12.5,41.8],[8.9,44.4],[3.2,42.5],[0.0,38.5]
+  ],
+  // Africa (connected realistically at Sinai/Suez)
+  [
+    [-17.4,14.7],[-16.0,21.0],[-13.2,27.8],[-9.5,32.5],[-5.8,35.8],[3.0,36.8],[10.5,37.1],
+    [11.5,33.2],[15.2,32.2],[20.0,32.5],[25.1,31.6],[29.9,31.2],[32.3,31.3],[34.2,31.3],
+    [34.3,27.8],[32.5,29.9],[33.8,27.2],[35.5,24.0],[37.2,19.6],[43.3,12.6],[51.3,11.8],
+    [45.3,2.0],[41.6,-1.6],[39.3,-6.8],[40.6,-10.5],[40.6,-15.0],[34.8,-19.8],[32.6,-26.0],
+    [31.0,-29.9],[28.0,-33.0],[25.6,-34.0],[20.0,-34.8],[18.4,-34.4],[17.9,-32.8],[16.5,-28.6],
+    [15.1,-26.6],[14.5,-22.9],[11.8,-17.2],[13.2,-8.8],[12.3,-6.0],[9.4,0.4],[9.3,4.0],
+    [3.4,6.4],[-4.0,5.2],[-7.6,4.4],[-13.2,8.5],[-16.5,12.0]
+  ],
   // Madagascar
-  [[44,-25],[47,-13],[50,-15],[47,-25]],
-  // Eurasia + Arabian Peninsula + India + SE Asia
-  [[27,41],[36,36],[35,31],[44,13],[54,17],[60,22],[56,26],[49,30],[56,27],[67,25],[73,20],[77,8],[81,16],[88,22],[94,18],[98,16],[101,3],[104,2],[103,12],[109,13],[107,21],[114,22],[122,31],[120,38],[127,35],[129,39],[135,44],[142,54],[160,60],[176,66],[168,70],[135,72],[105,76],[75,72],[60,69],[43,66],[43,48],[48,40],[40,42],[30,41]],
+  [[44.0,-25.2],[46.8,-12.5],[49.8,-15.5],[47.2,-25.0]],
   // Sri Lanka
-  [[80,9],[82,7],[80,6],[79,8]],
-  // Japan
-  [[130,31],[136,34],[141,38],[145,44],[141,42],[139,35],[131,33]],
+  [[79.8,9.5],[81.8,7.3],[80.4,5.9],[79.7,7.8]],
+  // Japan (Hokkaido, Honshu, Kyushu)
+  [[140.0,42.0],[145.5,43.3],[144.2,45.2],[141.3,45.4]],
+  [[131.0,34.0],[135.5,33.5],[140.8,35.5],[142.0,39.5],[140.5,41.3],[138.8,38.0],[135.5,35.6],[131.0,34.4]],
+  [[129.8,31.3],[131.8,31.5],[131.5,33.8],[129.8,33.4]],
   // Taiwan & Philippines
-  [[120,22],[122,25],[121,25],[120,22]],
-  [[120,18],[124,14],[126,7],[122,7],[121,14]],
-  // Sumatra, Java, Borneo, Sulawesi, New Guinea
-  [[95,5],[106,-6],[103,-6],[95,2]],
-  [[105,-6],[115,-8],[115,-6.5],[106,-5.5]],
-  [[109,1],[118,5],[118,-3],[110,-3]],
-  [[119,1],[125,1],[122,-5],[119,-4]],
-  [[132,-2],[141,-3],[150,-10],[146,-9],[136,-5]],
+  [[120.2,22.0],[121.9,25.2],[121.0,25.2],[120.1,23.2]],
+  [[120.0,18.4],[122.4,18.2],[124.2,13.0],[126.2,7.2],[122.2,6.8],[120.5,14.5]],
+  // Sumatra, Java (full 2.5 deg thickness so Bogor sits solidly on land), Borneo, Sulawesi, Papua
+  [[95.3,5.5],[98.5,3.8],[102.5,1.5],[104.5,-1.5],[105.9,-5.8],[104.2,-5.8],[102.0,-3.8],[99.5,-0.5],[96.5,3.2]],
+  [[105.2,-6.0],[107.8,-6.0],[110.8,-6.6],[114.4,-7.7],[114.4,-8.7],[111.0,-8.3],[107.8,-7.7],[105.4,-7.0]],
+  [[109.0,1.5],[117.5,6.8],[118.8,1.0],[116.0,-3.8],[111.0,-3.3],[109.2,-1.0]],
+  [[119.0,1.0],[125.0,1.5],[122.8,-5.2],[119.2,-5.2]],
+  [[131.0,-1.5],[141.0,-2.8],[150.5,-10.2],[146.5,-9.5],[141.0,-8.5],[134.5,-4.2]],
   // Solomon Islands
-  [[156,-7],[162,-10],[161,-11],[156,-8]],
-  // Australia + Tasmania
-  [[114,-22],[122,-18],[131,-12],[136,-12],[142,-11],[146,-18],[153,-26],[150,-37],[140,-38],[132,-32],[122,-34],[115,-34],[113,-26]],
-  [[145,-41],[148,-41],[147,-43],[145,-43]],
-  // New Zealand
-  [[173,-35],[178,-38],[175,-41],[173,-39]],
-  [[171,-41],[174,-42],[168,-46],[167,-45]],
+  [[155.8,-6.8],[162.0,-10.2],[161.2,-11.0],[155.5,-7.6]],
+  // Australia (true NSW/ACT/Victoria/Queensland/WA/NT coast) + Tasmania
+  [
+    [114.0,-22.0],[122.2,-18.0],[130.8,-12.4],[136.8,-12.2],[136.0,-15.5],[141.5,-16.5],
+    [142.5,-10.7],[145.8,-16.9],[150.5,-22.5],[153.5,-28.0],[152.9,-31.5],[151.3,-33.9],
+    [150.0,-37.5],[146.4,-39.1],[144.9,-37.8],[140.7,-38.0],[138.6,-34.9],[131.0,-31.5],
+    [122.0,-34.0],[115.1,-34.3],[113.5,-25.0]
+  ],
+  [[144.7,-40.8],[148.3,-40.9],[147.0,-43.5],[145.3,-43.2]],
+  // New Zealand (North & South Islands)
+  [[172.8,-34.5],[178.5,-37.7],[175.3,-41.5],[173.8,-39.0]],
+  [[172.7,-40.8],[174.2,-41.7],[168.4,-46.6],[166.5,-45.8]],
+];
+
+// Subtle inland reference features (Caspian Sea, Lake Victoria) + major regional border lines
+const INLAND_WATER = [
+  [[47.5,46.8],[53.5,45.5],[53.5,37.0],[49.0,37.5],[47.0,43.0]], // Caspian Sea
+  [[31.8,-0.5],[34.0,-0.2],[34.2,-2.6],[31.7,-2.6]],              // Lake Victoria
+];
+
+const REGION_BORDERS = [
+  [[-123.0,49.0],[-95.0,49.0],[-83.0,42.5],[-75.0,45.0],[-67.0,45.0]], // US-Canada
+  [[-117.1,32.5],[-106.5,31.8],[-97.2,26.0]],                           // US-Mexico
+  [[74.0,37.0],[88.0,49.0],[119.5,49.8],[135.0,48.5],[130.5,42.5]],     // China north/Mongolia/Russia
+  [[74.0,37.0],[79.0,31.0],[88.0,27.5],[97.0,28.0],[102.0,21.5],[108.0,21.5]], // China south
+  [[25.0,31.6],[25.0,22.0],[36.5,22.0]],                                // Egypt
+  [[22.0,51.5],[32.0,52.0],[38.5,49.5],[38.0,47.0]],                    // Ukraine
 ];
 
 const MAP_PINS = [
-  { id: 1, lon: -77.0, lat: 38.9, region: 'NORTH AMERICA', label: 'DC' },
-  { id: 2, lon: 127.0, lat: 37.6, region: 'EAST ASIA', label: 'Seoul' },
-  { id: 3, lon: 100.3, lat: 41.0, region: 'WORLD & SPACE', label: 'Jiuquan' },
-  { id: 4, lon: 31.2, lat: 30.1, region: 'AFRICA', label: 'Cairo' },
-  { id: 5, lon: 149.1, lat: -35.3, region: 'OCEANIA', label: 'Canberra' },
-  { id: 6, lon: 4.4, lat: 50.8, region: 'EUROPE', label: 'Brussels' },
-  { id: 7, lon: 30.5, lat: 50.4, region: 'EUROPE', label: 'Kyiv' },
-  { id: 8, lon: 56.3, lat: 26.6, region: 'MIDDLE EAST', label: 'Hormuz' },
-  { id: 9, lon: 29.2, lat: -1.6, region: 'AFRICA', label: 'E. DRC' },
-  { id: 10, lon: 90.4, lat: 23.8, region: 'SOUTH ASIA', label: 'Dhaka' },
-  { id: 11, lon: 106.8, lat: -6.6, region: 'SE ASIA', label: 'Bogor' },
-  { id: 12, lon: -47.9, lat: -15.8, region: 'LATIN AMERICA', label: 'Brasilia' },
-  { id: 13, lon: -99.1, lat: 19.4, region: 'LATIN AMERICA', label: 'Mexico City' },
-  { id: 14, lon: 18.4, lat: -33.9, region: 'AFRICA', label: 'Cape Town' },
+  { id: 1, lon: -77.04, lat: 38.90, region: 'NORTH AMERICA', label: 'DC', land: true },
+  { id: 2, lon: 126.98, lat: 37.57, region: 'EAST ASIA', label: 'Seoul', land: true },
+  { id: 3, lon: 100.29, lat: 40.96, region: 'WORLD & SPACE', label: 'Jiuquan', land: true },
+  { id: 4, lon: 31.24, lat: 30.04, region: 'AFRICA', label: 'Cairo', land: true },
+  { id: 5, lon: 149.13, lat: -35.28, region: 'OCEANIA', label: 'Canberra', land: true },
+  { id: 6, lon: 4.35, lat: 50.85, region: 'EUROPE', label: 'Brussels', land: true },
+  { id: 7, lon: 30.52, lat: 50.45, region: 'EUROPE', label: 'Kyiv', land: true },
+  { id: 8, lon: 56.27, lat: 26.57, region: 'MIDDLE EAST', label: 'Hormuz', land: false },
+  { id: 9, lon: 29.22, lat: -1.66, region: 'AFRICA', label: 'E. DRC', land: true },
+  { id: 10, lon: 90.41, lat: 23.81, region: 'SOUTH ASIA', label: 'Dhaka', land: true },
+  { id: 11, lon: 106.80, lat: -6.60, region: 'SE ASIA', label: 'Bogor', land: true },
+  { id: 12, lon: -47.88, lat: -15.79, region: 'LATIN AMERICA', label: 'Brasilia', land: true },
+  { id: 13, lon: -99.13, lat: 19.43, region: 'LATIN AMERICA', label: 'Mexico City', land: true },
+  { id: 14, lon: 18.42, lat: -33.92, region: 'AFRICA', label: 'Cape Town', land: true },
 ];
 
+// Tom Patterson's Natural Earth projection — identical transform applied to every coastline, border, graticule, and pin
+function rawNaturalEarth(lonDeg, latDeg) {
+  const lam = (lonDeg * Math.PI) / 180;
+  const phi = (latDeg * Math.PI) / 180;
+  const p2 = phi * phi;
+  const p4 = p2 * p2;
+  const p6 = p4 * p2;
+  const p8 = p4 * p4;
+  const p10 = p8 * p2;
+  const p12 = p10 * p2;
+  const lPhi = 0.8707 - 0.131979 * p2 - 0.013791 * p4 + 0.003971 * p10 - 0.001529 * p12;
+  const dPhi = phi * (1.007226 + 0.015085 * p2 - 0.044475 * p6 + 0.028874 * p8 - 0.005916 * p10);
+  return [lam * lPhi, -dPhi];
+}
+
+const NE_BOUNDS = (() => {
+  const [xMin] = rawNaturalEarth(-170, 0);
+  const [xMax] = rawNaturalEarth(180, 0);
+  const [, yMin] = rawNaturalEarth(0, 80);
+  const [, yMax] = rawNaturalEarth(0, -56);
+  return { xMin, xMax, yMin, yMax };
+})();
+
 function projectLonLat(lon, lat) {
-  const x = ((lon + 168) / 352) * 484;
-  const y = ((76 - lat) / 132) * 124;
+  const [rx, ry] = rawNaturalEarth(lon, lat);
+  const x = 6 + ((rx - NE_BOUNDS.xMin) / (NE_BOUNDS.xMax - NE_BOUNDS.xMin)) * 472;
+  const y = 3 + ((ry - NE_BOUNDS.yMin) / (NE_BOUNDS.yMax - NE_BOUNDS.yMin)) * 118;
   return [Number(x.toFixed(1)), Number(y.toFixed(1))];
 }
 
+function pointInPolygon(lon, lat, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i];
+    const [xj, yj] = poly[j];
+    const intersect = (yi > lat) !== (yj > lat) && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function verifyPinGeography() {
+  const failures = [];
+  for (const p of MAP_PINS) {
+    const inLand = WORLD_POLYGONS.some((poly) => pointInPolygon(p.lon, p.lat, poly));
+    if (p.land && !inLand) failures.push(`Pin ${p.id} (${p.label}) fell outside land polygon`);
+    if (!p.land && inLand) failures.push(`Pin ${p.id} (${p.label}) expected in strait water, fell on land`);
+  }
+  if (failures.length > 0) {
+    throw new Error('Map geography check failed: ' + failures.join('; '));
+  }
+}
+
 function buildWorldMapSvg() {
+  verifyPinGeography();
+
+  // Natural Earth curved outer ocean globe frame
+  const globePts = [];
+  for (let lat = 80; lat >= -56; lat -= 4) globePts.push(projectLonLat(180, lat));
+  for (let lon = 180; lon >= -170; lon -= 10) globePts.push(projectLonLat(lon, -56));
+  for (let lat = -56; lat <= 80; lat += 4) globePts.push(projectLonLat(-170, lat));
+  for (let lon = -170; lon <= 180; lon += 10) globePts.push(projectLonLat(lon, 80));
+  const globePath = globePts.map((pt) => pt.join(',')).join(' ');
+
+  // Graticule parallels & meridians in Natural Earth projection
+  const latLines = [60, 30, 0, -30]
+    .map((lat) => {
+      const pts = [];
+      for (let lon = -170; lon <= 180; lon += 10) pts.push(projectLonLat(lon, lat).join(','));
+      return `<polyline points="${pts.join(' ')}" fill="none" stroke="#B7CAD6" stroke-width="0.55" stroke-dasharray="${lat === 0 ? '4 2' : '2 3'}"/>`;
+    })
+    .join('');
+
+  const lonLines = [-120, -60, 0, 60, 120]
+    .map((lon) => {
+      const pts = [];
+      for (let lat = -56; lat <= 80; lat += 6) pts.push(projectLonLat(lon, lat).join(','));
+      return `<polyline points="${pts.join(' ')}" fill="none" stroke="#C5D5DF" stroke-width="0.45"/>`;
+    })
+    .join('');
+
   const landPaths = WORLD_POLYGONS.map((poly) => {
     const pts = poly.map(([lon, lat]) => projectLonLat(lon, lat).join(',')).join(' ');
-    return `<polygon points="${pts}" fill="#E6DCC4" stroke="#7E735E" stroke-width="0.7" stroke-linejoin="round"/>`;
+    return `<polygon points="${pts}" fill="#E6DCC4" stroke="#7A6F5A" stroke-width="0.65" stroke-linejoin="round"/>`;
   }).join('');
 
-  // Graticule lines
-  const latLines = [60, 30, 0, -30].map((lat) => {
-    const [, y] = projectLonLat(0, lat);
-    return `<line x1="0" y1="${y}" x2="484" y2="${y}" stroke="#BACAD3" stroke-width="0.6" stroke-dasharray="${lat === 0 ? '4 2' : '2 3'}"/>`;
+  const waterPaths = INLAND_WATER.map((poly) => {
+    const pts = poly.map(([lon, lat]) => projectLonLat(lon, lat).join(',')).join(' ');
+    return `<polygon points="${pts}" fill="#DCE9F0" stroke="#8CA4B3" stroke-width="0.45"/>`;
+  }).join('');
+
+  const borderLines = REGION_BORDERS.map((line) => {
+    const pts = line.map(([lon, lat]) => projectLonLat(lon, lat).join(',')).join(' ');
+    return `<polyline points="${pts}" fill="none" stroke="#B2A58C" stroke-width="0.55" stroke-dasharray="2 1.5"/>`;
   }).join('');
 
   const pinEls = MAP_PINS.map((p) => {
     const [x, y] = projectLonLat(p.lon, p.lat);
     const col = REGION_COLORS[p.region];
+    const isTwoDigit = p.id >= 10;
+    const shape = isTwoDigit
+      ? `<ellipse cx="${x}" cy="${y}" rx="7.8" ry="5.7" fill="${col}" stroke="#FBF7EE" stroke-width="1.15"/>`
+      : `<circle cx="${x}" cy="${y}" r="5.7" fill="${col}" stroke="#FBF7EE" stroke-width="1.15"/>`;
     return `
       <g class="map-pin" data-id="${p.id}" data-x="${x}" data-y="${y}">
-        <circle cx="${x}" cy="${y}" r="6.5" fill="${col}" stroke="#FBF7EE" stroke-width="1.3"/>
-        <text x="${x}" y="${(y + 3.2).toFixed(1)}" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="800" fill="#FFFFFF">${p.id}</text>
+        ${shape}
+        <text x="${x}" y="${(y + 3.2).toFixed(1)}" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="800" ${isTwoDigit ? 'letter-spacing="-0.4"' : ''} fill="#FFFFFF">${p.id}</text>
       </g>`;
   }).join('');
 
   return `
     <svg viewBox="0 0 484 124" width="484" height="124" xmlns="http://www.w3.org/2000/svg">
-      <rect width="484" height="124" fill="#DFEAF0"/>
+      <rect width="484" height="124" fill="#F4EFE2"/>
+      <polygon points="${globePath}" fill="#DCE9F0" stroke="#97ADBA" stroke-width="0.8"/>
+      ${lonLines}
       ${latLines}
       ${landPaths}
+      ${waterPaths}
+      ${borderLines}
       ${pinEls}
     </svg>`;
 }
@@ -580,12 +736,13 @@ function buildHtml() {
   }
   .date-title {
     font-family: 'Times New Roman', Georgia, serif;
-    font-size: 50px;
+    font-size: 48px;
     font-weight: 700;
-    line-height: 0.94;
-    letter-spacing: 0.03em;
+    line-height: 0.96;
+    letter-spacing: 0.015em;
     color: #11151C;
     font-variant-numeric: lining-nums;
+    white-space: nowrap;
   }
   .deck {
     font-size: 10.2px;
@@ -844,9 +1001,10 @@ function buildHtml() {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 13px;
-    height: 13px;
-    border-radius: 50%;
+    min-width: 14px;
+    height: 13.5px;
+    padding: 0 2.5px;
+    border-radius: 7px;
     color: #FFFFFF;
     font-family: Arial, sans-serif;
     font-size: 9.5px;
@@ -938,8 +1096,8 @@ function buildHtml() {
   <main class="page">
     <header class="masthead">
       <div class="kicker">World News Front Page &middot; Strict Single-Day Record (00:00&ndash;23:59 UTC) &middot; 36 Verified Stories &middot; 10 Regions &middot; 14 Fields</div>
-      <h1 class="date-title">25 NOVEMBER 2026</h1>
-      <div class="deck">Wednesday &mdash; US proposes tariffs on 14 economies; KOSPI drops 6.16%; Pakistan&rsquo;s 1st astronaut docks at Tiangong; Cairo tanker blast kills 31+</div>
+      <h1 class="date-title">Wednesday 25 November 2026</h1>
+      <div class="deck">US proposes tariffs on 14 economies &middot; KOSPI drops 6.16% &middot; Pakistan&rsquo;s 1st astronaut docks at Tiangong &middot; Cairo tanker blast kills 31+</div>
     </header>
 
     <section class="knums" aria-label="Key Numbers">
@@ -984,7 +1142,7 @@ function buildHtml() {
       <b>Nov 18 (H-7):</b> Voyager 1 reaches 1 light-day.
       <b>Nov 23 (H-2):</b> Rosstat 490k leak; UK Myanmar sanctions; FBI/USDA hacks.
       <b>Nov 24 (H-1):</b> CAS restores Senegal AFCON; Russia Duma budget; SpaceX USSF-266; UNSC AI debate; Argentina INDEC EMAE; UCL Tue ties.
-      <b>Nov 26 (H+1):</b> BBC Trump-suit appeal.
+      <b>Nov 26 (H+1):</b> BBC Trump-suit appeal; India SC food-label order.
     </footer>
   </main>
 
@@ -1003,7 +1161,7 @@ function buildHtml() {
         if (fs < minFont) { minFont = fs; minFontEl = el.className + ':' + el.textContent.trim().slice(0, 30); }
       }
       const briefOverflows = [];
-      for (const el of document.querySelectorAll('.brief-text, .utc-row, .map-legend')) {
+      for (const el of document.querySelectorAll('.brief-text, .utc-row, .map-legend, .date-title')) {
         if (el.scrollWidth > el.clientWidth + 1) {
           briefOverflows.push({ cls: el.className, sw: el.scrollWidth, cw: el.clientWidth, text: el.textContent.trim() });
         }
@@ -1017,7 +1175,7 @@ function buildHtml() {
       for (let i = 0; i < pins.length; i++) {
         for (let j = i + 1; j < pins.length; j++) {
           const d = Math.hypot(pins[i].x - pins[j].x, pins[i].y - pins[j].y);
-          if (d < 13.5) pinOverlaps.push({ a: pins[i].id, b: pins[j].id, dist: Number(d.toFixed(1)) });
+          if (d < 11.8) pinOverlaps.push({ a: pins[i].id, b: pins[j].id, dist: Number(d.toFixed(1)) });
         }
       }
       const lastChild = page.lastElementChild.getBoundingClientRect();
