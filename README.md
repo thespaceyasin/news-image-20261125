@@ -9,7 +9,8 @@ Entry for the [make.fun `news-image-20261125` bounty](https://make.fun/bounty/ne
 ## Editorial Coverage (00:00–23:59 UTC, Wednesday 25 November 2026)
 
 - **35 verified stories** across **10 explicit regions** (North America, Europe, Middle East, Africa, Latin America, East Asia, South Asia, SE Asia, Oceania, World & Space) and **14 fields**.
-- **13 illustrated editorial cards (~68% of canvas: 3 hero leads + 2×5 secondary visual panels)**:
+- **Top KPI Hero Strip & 10-Region Distribution Ribbon**: 6 high-contrast bold tabular figures (`15%–35%` US 301 tariffs, `-6.16%` Seoul KOSPI, `+26%` UK energy cap to `£2,166`, `31+` Cairo tanker dead, `9 DEAD` West Java mine, `+36%` Dhaka garment wage) readable even at `300×300` thumbnail scale.
+- **13 dark-contrast narrative editorial cards (3 hero leads with `WHY IT MATTERS` + 2×5 secondary visual panels)**:
   1. USTR Section 301 tariffs (`15%–35%`) proposed on 14 trading partners
   2. Asian semiconductor rout: Seoul KOSPI closes `-6.16%` (SK Hynix `-11.1%`, Samsung `-9.9%`)
   3. China's `Shenzhou-24` launches (`00:18 UTC`) and docks at Tiangong (`03:56 UTC`) carrying Pakistan's first astronaut, Muhammad Zeeshan Ali
