@@ -302,7 +302,7 @@ const SECONDARY_ROW_2 = [
   {
     pin: 11,
     region: 'MIDDLE EAST',
-    status: 'OFFICIAL',
+    status: 'REPORTED',
     agency: 'Reuters',
     headline: 'Saudis down 4 Houthi drones at Ras Tanura',
     summary: 'Coalition says defences cleared eastern oil hub with no injuries; Houthis claim fire.',
@@ -1018,13 +1018,15 @@ function buildHtml() {
   .tag-claim { background: #B42318; }
   .tag-reported { background: #8A5300; }
 
-  /* Band 6: Quiet Neutral Scope Footer (1-2 lines, no loud red box) */
+  /* Band 6: Clean 1-line Neutral Verification Legend Footer */
   .scope-footer {
     border-top: 1px solid #C8BFA8;
-    padding-top: 3px;
+    padding-top: 4px;
     font-size: 9.5px;
-    line-height: 1.18;
+    line-height: 1.15;
     color: #4A5260;
+    text-align: center;
+    white-space: nowrap;
   }
   .scope-footer b { color: #262D38; }
 </style>
@@ -1071,7 +1073,7 @@ function buildHtml() {
     </section>
 
     <footer class="scope-footer">
-      <b>25 Nov UTC scope check:</b> Omitted non-25 Nov items &mdash; Nov 18 Voyager 1; Nov 23 Rosstat leak, Myanmar sanctions; Nov 24 CAS AFCON, Russia budget, USSF-266, UNSC AI debate, Argentina INDEC, UCL Tue; Nov 26 BBC appeal, India SC food labels.
+      <b>25 Nov 2026 (00:00&ndash;23:59 UTC)</b> &middot; All 35 items verified to date &middot; <b>OFFICIAL</b> = authority figure/act &middot; <b>CONFIRMED</b> = multi-agency &middot; <b>REPORTED/CLAIM</b> = attributed &middot; Original vector graphics.
     </footer>
   </main>
 
@@ -1090,7 +1092,7 @@ function buildHtml() {
         if (fs < minFont) { minFont = fs; minFontEl = el.className + ':' + el.textContent.trim().slice(0, 30); }
       }
       const overflows = [];
-      for (const el of document.querySelectorAll('.ru-text, .ru-row, .panel-hdr, .date-title, .sec-meta')) {
+      for (const el of document.querySelectorAll('.ru-text, .ru-row, .panel-hdr, .date-title, .sec-meta, .scope-footer')) {
         if (el.scrollWidth > el.clientWidth + 1) {
           overflows.push({ cls: el.className, sw: el.scrollWidth, cw: el.clientWidth, text: el.textContent.trim() });
         }
